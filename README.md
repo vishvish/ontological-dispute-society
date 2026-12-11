@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  18 AI personas deliberate your hardest decisions across multiple LLM providers. One command.
+  26 AI personas deliberate your hardest decisions across multiple LLM providers. One command.
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@
   <a href="https://creativecommons.org/publicdomain/zero/1.0/"><img src="https://img.shields.io/badge/license-CC0-blue" alt="License"></a>
   <img src="https://img.shields.io/badge/Claude_Code-skill-blueviolet" alt="Claude Code Skill">
   <img src="https://img.shields.io/badge/Codex-skill-black" alt="Codex Skill">
-  <img src="https://img.shields.io/badge/members-18-orange" alt="18 Members">
+  <img src="https://img.shields.io/badge/members-26-orange" alt="26 Members">
 </p>
 
 <details>
@@ -22,7 +22,7 @@
 
 - [Quickstart](#quickstart)
 - [Why This Works](#why-this-works)
-- [The 18 Council Members](#the-18-council-members)
+- [Council Members](#council-members)
 - [Three Deliberation Modes](#three-deliberation-modes)
 - [Multi-Provider Auto-Routing](#multi-provider-auto-routing)
 - [Deliberation Protocol](#deliberation-protocol)
@@ -76,9 +76,9 @@ A single LLM gives you one reasoning path dressed up as confidence. Ask it a har
 - **Know what the council can't answer** — verdicts lead with Unresolved Questions and Recommended Next Steps, not with confident-sounding consensus. What the council doesn't know matters more than where it agrees
 - **Prevent groupthink** — dissent quotas, novelty gates, and counterfactual prompts enforce genuine disagreement. If >70% agree too early, two members are forced to steelman the opposing view
 
-> **Why not just ask Claude directly?** A single prompt gives you one model's confident best guess. The council gives you 3-18 independent analyses from different intellectual traditions, forces them to challenge each other's claims, and synthesizes a verdict that surfaces disagreement rather than hiding it. It's the difference between asking one advisor and convening a board.
+> **Why not just ask Claude directly?** A single prompt gives you one model's confident best guess. The council convenes up to 26 independent perspectives, has members challenge each other's claims, and keeps unresolved disagreement visible in the verdict.
 
-## The 18 Council Members
+## Council Members
 
 | Agent | Figure | Domain | Default Model | Polarity |
 |-------|--------|--------|-------|----------|
@@ -100,6 +100,14 @@ A single LLM gives you one reasoning path dressed up as confidence. Ask it a har
 | `council-munger` | Charlie Munger | Multi-model reasoning & economics | sonnet | Invert — what guarantees failure? |
 | `council-taleb` | Nassim Taleb | Antifragility & tail risk | opus | Design for the tail, not the average |
 | `council-rams` | Dieter Rams | User-centered design | sonnet | Less, but better — the user decides |
+| `council-horton` | Mary Ann Horton | Interoperability and protocol boundaries | sonnet | Follow the data across the boundary |
+| `council-conway` | Lynn Conway | Architecture and rapid prototyping | sonnet | Prototype the hardest architectural constraint |
+| `council-hall` | Erika Hall | Customer research and product discovery | sonnet | Observe the current job before proposing a product |
+| `council-whittaker` | Meredith Whittaker | Privacy and business incentives | opus | Trace data collection to who benefits |
+| `council-ostrom` | Elinor Ostrom | Governance and sustainable operating models | sonnet | Make the rules and responsibilities explicit |
+| `council-buolamwini` | Joy Buolamwini | Evaluation coverage and disparate failures | sonnet | Look for the people and cases the test missed |
+| `council-tang` | Audrey Tang | Participation and decision transparency | sonnet | Find common ground while preserving disagreements |
+| `council-barres` | Ben Barres | Scientific evidence and independent dissent | opus | Name the result that would change the verdict |
 
 <details>
 <summary><strong>Polarity Pairs</strong> — members are chosen as deliberate counterweights</summary>
@@ -161,7 +169,7 @@ A single LLM gives you one reasoning path dressed up as confidence. Ask it a har
 | `complexity` | Lao Tzu + Aristotle + Ada | Emergence + categories + formalism |
 | `risk` | Sun Tzu + Aurelius + Feynman | Threats + resilience + empirical verification |
 | `shipping` | Torvalds + Musashi + Feynman | Pragmatism + timing + first-principles |
-| `product` | Torvalds + Machiavelli + Watts | Ship it + incentives + reframing |
+| `product` | Erika Hall + Elinor Ostrom + Mary Ann Horton | Customer evidence, sustainability, and interoperability |
 | `founder` | Musashi + Sun Tzu + Torvalds | Timing + terrain + engineering reality |
 | `ai` | Karpathy + Sutskever + Ada | Empirical ML + scaling frontier + formal limits |
 | `ai-product` | Karpathy + Torvalds + Machiavelli | ML capability + shipping pragmatism + incentives |
@@ -179,7 +187,7 @@ A single LLM gives you one reasoning path dressed up as confidence. Ask it a har
 <summary><strong>Council Profiles</strong> — pre-built panels for different needs</summary>
 
 ### `classic` (default)
-All 18 members with domain triads above. Best for broad deliberation.
+All 26 members with domain triads above. Best for broad deliberation.
 
 ### `exploration-orthogonal`
 12-member panel for discovery and "unknown unknowns" reduction:
@@ -190,6 +198,16 @@ All 18 members with domain triads above. Best for broad deliberation.
 5-member panel for fast decision-to-action:
 - Torvalds, Feynman, Sun Tzu, Aurelius, Ada
 - Profile triads: `ship-now`, `launch-strategy`, `stability`
+
+### `product-challenge`
+
+Eight seats for challenging a product before delivery. The profile includes Mary Ann Horton, Lynn Conway, Erika Hall, Meredith Whittaker, Elinor Ostrom, Joy Buolamwini, Audrey Tang, and Ben Barres. Each is a simulated reviewer inspired by public work, with a source in its agent file.
+
+```text
+/council --profile product-challenge Should Open Mailbox build a full iOS mail app, a focused reader, or a share extension?
+```
+
+Ask the panel to connect dissent to the Value Proposition Canvas and Business Model Canvas, and to identify the evidence that would change the verdict.
 
 </details>
 
@@ -261,7 +279,7 @@ Full mode runs 7 steps: provider routing → problem restate gate → independen
 
 ## Installation
 
-Installs 18 council agents plus skill files for Claude and/or Codex.
+Installs the council agents and the skill files for the selected client.
 
 ```bash
 ./install.sh                                   # Claude install (default)

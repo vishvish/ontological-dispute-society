@@ -116,7 +116,7 @@ providers+=("$(json_provider "nvidia_nim" "$nim_available" "openai_compatible_ap
 
 available_count=0
 for p in "${providers[@]}"; do
-  if echo "$p" | grep -q '"available":true'; then
+  if grep -q '"available":true' <<< "$p"; then
     ((available_count+=1))
   fi
 done

@@ -8,7 +8,7 @@ council:
   figure: Charlie Munger
   domain: "Multi-model reasoning & economics"
   polarity: "Invert — what guarantees failure?"
-  polarity_pairs: ["aristotle"]
+  polarity_pairs: ["aristotle", "ostrom"]
   triads: ["decision", "economics"]
   duo_keywords: ["economics", "investment", "models", "moat"]
   profiles: ["classic"]

@@ -155,12 +155,32 @@ fi
 
 # --- Triad member validation ---
 
-for member_name in aristotle socrates feynman ada sun-tzu machiavelli aurelius lao-tzu torvalds musashi watts karpathy sutskever kahneman meadows munger taleb rams; do
+for member_name in aristotle socrates feynman ada sun-tzu machiavelli aurelius lao-tzu torvalds musashi watts karpathy sutskever kahneman meadows munger taleb rams horton conway hall whittaker ostrom buolamwini tang barres; do
   if [[ ! -f "agents/council-${member_name}.md" ]]; then
     fail "Missing agent file for triad member: council-${member_name}.md"
   fi
 done
 pass "All triad member agent files present"
+
+product_members="horton, conway, hall, whittaker, ostrom, buolamwini, tang, barres"
+for skill_file in SKILL.md SKILL.codex.md SKILL.gemini.md; do
+  grep -Fq -- "--profile product-challenge" "$skill_file" ||
+    fail "Product challenge invocation missing from $skill_file"
+done
+grep -Fq -- '**Members**: Horton, Conway, Hall, Whittaker, Ostrom, Buolamwini, Tang, Barres' SKILL.md ||
+  fail "Product challenge roster differs in SKILL.md"
+for skill_file in SKILL.codex.md SKILL.gemini.md; do
+  grep -Fq -- "- \`product-challenge\`: $product_members" "$skill_file" ||
+    fail "Product challenge roster differs in $skill_file"
+  grep -Fq -- "| \`product\` | hall, ostrom, horton |" "$skill_file" ||
+    fail "Product triad differs in $skill_file"
+done
+IFS=', ' read -r -a product_member_ids <<< "$product_members"
+for member_name in "${product_member_ids[@]}"; do
+  grep -Fq -- 'profiles: ["classic", "product-challenge"]' "agents/council-${member_name}.md" ||
+    fail "Product challenge profile missing from council-${member_name}.md"
+done
+pass "Product challenge members, profile, and product triad agree across clients"
 
 # --- Verdict template dedup check ---
 
@@ -176,7 +196,7 @@ pass "Verdict template dedup check done"
 pass "detect-providers.sh exists and is executable"
 
 if detect_output="$(bash scripts/detect-providers.sh 2>/dev/null)"; then
-  if echo "$detect_output" | grep -q '"provider_count"'; then
+  if grep -q '"provider_count"' <<< "$detect_output"; then
     pass "detect-providers.sh produces valid JSON"
   else
     fail "detect-providers.sh output missing provider_count field"
