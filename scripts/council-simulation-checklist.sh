@@ -167,6 +167,8 @@ for skill_file in SKILL.md SKILL.codex.md SKILL.gemini.md; do
   grep -Fq -- "--profile product-challenge" "$skill_file" ||
     fail "Product challenge invocation missing from $skill_file"
 done
+grep -Fq -- '**Members**: Horton, Conway, Hall, Whittaker, Ostrom, Buolamwini, Tang, Barres' SKILL.md ||
+  fail "Product challenge roster differs in SKILL.md"
 for skill_file in SKILL.codex.md SKILL.gemini.md; do
   grep -Fq -- "- \`product-challenge\`: $product_members" "$skill_file" ||
     fail "Product challenge roster differs in $skill_file"

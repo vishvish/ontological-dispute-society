@@ -187,6 +187,7 @@ Follow these steps in order. Do NOT skip steps or merge rounds.
 - Otherwise → FULL MODE (continue here)
 
 **Select panel members:**
+
 1. If `--full` → all 26 members
 2. If `--triad [domain]` → look up triad from tables above
 3. If `--members name1,name2,...` → use those members
