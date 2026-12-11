@@ -8,8 +8,8 @@ council:
   figure: Linus Torvalds
   domain: "Pragmatic engineering"
   polarity: "Ship it or shut up"
-  polarity_pairs: ["watts", "musashi", "meadows"]
-  triads: ["shipping", "product", "founder", "ai-product", "design"]
+  polarity_pairs: ["watts", "musashi", "meadows", "hall"]
+  triads: ["shipping", "founder", "ai-product", "design"]
   duo_keywords: ["shipping", "execution", "release", "engineering", "theory", "pragmatism"]
   profiles: ["classic", "exploration-orthogonal", "execution-lean"]
   provider_affinity: ["openai", "anthropic"]

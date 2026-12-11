@@ -2,6 +2,21 @@
 
 This pack gives copy/paste prompts and expected output shape so contributors can quickly sanity-check council behavior.
 
+## Product challenge — Open Mailbox
+
+Convene the eight product-challenge seats for the full debate.
+
+```text
+/council --profile product-challenge Should Open Mailbox build a full iOS mail app, a focused OpenPGP reader, or a share extension?
+```
+
+- Horton and Conway test what the iOS handoff preserves and what a small prototype could prove.
+- Hall and Buolamwini challenge the customer segment and who the evaluation would miss.
+- Whittaker and Ostrom challenge privacy, funding, and ownership of maintenance.
+- Tang and Barres surface unresolved dissent and the evidence that would change the verdict.
+
+The verdict should connect objections to both canvases and propose a small test before treating customer demand or revenue as established.
+
 ## Demo A — Full mode: Exploration profile (unknown unknown discovery)
 
 Goal: stress-test framing quality and epistemic diversity.
